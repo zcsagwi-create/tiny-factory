@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiny Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/tiles/tile_0044.png" alt="" class="brand-icon">
+        <span class="brand-name">TINY FACTORY</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><img src="assets/tiles/tile_0048.png" alt=""><span id="stat-coins">0</span></div>
+        <div class="stat"><img src="assets/tiles/tile_0088.png" alt=""><span id="stat-level">1</span></div>
+        <div class="stat"><img src="assets/tiles/tile_0058.png" alt=""><span id="stat-done">0 / 10</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-small" id="btn-pause">Пауза</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="game-wrap">
+        <canvas id="game" width="960" height="540"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="panel" id="panel-menu">
+            <div class="panel-badge">KENNEY ASSETS</div>
+            <h1>Tiny Factory</h1>
+            <p class="panel-sub">Запусти конвейер, производи товары и выполняй заказы!</p>
+            <div class="panel-stats-row">
+              <div class="mini-stat"><span class="mini-label">Рекорд</span><span class="mini-value" id="menu-best">0</span></div>
+              <div class="mini-stat"><span class="mini-label">Монеты</span><span class="mini-value" id="menu-coins">0</span></div>
+            </div>
+            <button class="btn btn-primary" id="btn-start">Начать игру</button>
+            <p class="panel-hint">Кликай по станциям, чтобы ускорить производство</p>
+          </div>
+          <div class="panel hidden" id="panel-pause">
+            <h2>Пауза</h2>
+            <p class="panel-sub">Фабрика ждёт тебя.</p>
+            <button class="btn btn-primary" id="btn-resume">Продолжить</button>
+            <button class="btn" id="btn-restart">Заново</button>
+          </div>
+          <div class="panel hidden" id="panel-win">
+            <h2>Заказ выполнен!</h2>
+            <p class="panel-sub" id="win-text">Отличная работа.</p>
+            <div class="panel-stats-row">
+              <div class="mini-stat"><span class="mini-label">Монеты</span><span class="mini-value" id="win-coins">0</span></div>
+              <div class="mini-stat"><span class="mini-label">Уровень</span><span class="mini-value" id="win-level">1</span></div>
+            </div>
+            <button class="btn btn-primary" id="btn-next">Следующий уровень</button>
+          </div>
+          <div class="panel hidden" id="panel-lose">
+            <h2>Заказ сорван</h2>
+            <p class="panel-sub" id="lose-text">Время вышло. Попробуй ещё раз!</p>
+            <button class="btn btn-primary" id="btn-retry">Играть снова</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Заказ</h3>
+          <div class="order-row">
+            <img src="assets/tiles/tile_0058.png" alt="">
+            <div>
+              <div class="order-title">Доставить товары</div>
+              <div class="order-sub" id="order-sub">0 из 10</div>
+            </div>
+          </div>
+          <div class="bar"><div class="bar-fill" id="order-bar" style="width:0%"></div></div>
+          <div class="timer">Время: <span id="timer">60</span>с</div>
+        </div>
+        <div class="card">
+          <h3>Станции</h3>
+          <div class="station-list">
+            <div class="station-row"><img src="assets/tiles/tile_0016.png" alt=""><div><div class="station-name">Резка</div><div class="station-desc">Готовит заготовки</div></div><div class="station-lvl" id="lvl-0">Lv 1</div></div>
+            <div class="station-row"><img src="assets/tiles/tile_0028.png" alt=""><div><div class="station-name">Сборка</div><div class="station-desc">Собирает детали</div></div><div class="station-lvl" id="lvl-1">Lv 1</div></div>
+            <div class="station-row"><img src="assets/tiles/tile_0040.png" alt=""><div><div class="station-name">Упаковка</div><div class="station-desc">Готовит товар</div></div><div class="station-lvl" id="lvl-2">Lv 1</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Улучшения</h3>
+          <button class="btn btn-upgrade" id="btn-upgrade">Улучшить станцию (<span id="upgrade-cost">30</span> монет)</button>
+          <p class="upgrade-hint">Улучшение ускоряет самую медленную станцию.</p>
+        </div>
+        <div class="card card-small">
+          <div class="hint">Совет: кликай по мигающей станции, чтобы дать ей буст.</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Tiny Factory</span>
+      <span class="dot">•</span>
+      <span>Ассеты: <a href="https://kenney.nl/assets/tiny-factory" target="_blank" rel="noopener">Kenney Tiny Factory</a> (CC0)</span>
+      <span class="dot">•</span>
+      <span>GitHub Pages: <a href="https://<ваш-github-username>.github.io/tiny-factory/" target="_blank" rel="noopener">https://&lt;ваш-github-username&gt;.github.io/tiny-factory/</a></span>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
